@@ -126,6 +126,8 @@ def load_providers(config: Config) -> list[str]:
             "reddit",
             "instagram.com/reel",
             "instagram.com/p",
+            "instagram.com/share",
+            "instagram.com/tv",
             "facebook.com/watch",
             "facebook.com/reel",
             "facebook.com/share/v",
