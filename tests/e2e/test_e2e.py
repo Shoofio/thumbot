@@ -27,7 +27,7 @@ INSTAGRAM_DELETED = "https://www.instagram.com/reel/DRWyq1k8_-"
 # An auth-gated IG photo post (/p/, single image, not publicly embeddable) —
 # the exact shape that used to fail before the Cobalt fork added x-ig-app-id
 # to the mobile-API headers.
-INSTAGRAM_AUTH_GATED_PHOTO = "https://www.instagram.com/p/DbfTo5Vyauo/"
+INSTAGRAM_AUTH_GATED_PHOTO = "https://www.instagram.com/p/DgbyaRDhE8M/"  # was DbfTo5Vyauo, deleted by 2026-12
 # An IG share link (instagram.com/share/<id>, what the mobile app's Share button
 # produces). These used to be dropped by the providers allowlist before reaching Cobalt.
 INSTAGRAM_SHARE = "https://www.instagram.com/share/_xFkWvQax"
@@ -116,7 +116,8 @@ class TestHappyPath:
     async def test_instagram_auth_gated_photo(self, discord):
         """An auth-gated Instagram photo post (/p/, not a reel). Needs Cobalt's
         cookie-authenticated mobile-API path — this shape was 0/7 before the
-        x-ig-app-id fork fix."""
+        x-ig-app-id fork fix, and broke again with thumbot2's hasData bug
+        (fixed in 11.5-thumbot3)."""
         sent = await discord.send_webhook_message(INSTAGRAM_AUTH_GATED_PHOTO)
         response = await discord.wait_for_bot_response(sent["id"], timeout=25)
         assert response is not None, (
