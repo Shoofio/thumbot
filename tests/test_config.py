@@ -81,7 +81,24 @@ class TestLoadProviders:
         providers = load_providers(cfg)
         assert "reddit" in providers
         assert "instagram.com/reel" in providers
-        assert len(providers) == 8
+        assert "instagram.com/share" in providers
+        assert len(providers) == 10
+
+    def test_repo_providers_yaml_covers_instagram_share_links(self):
+        """The shipped providers.yaml must accept every IG shape Cobalt can
+        extract. Share links were silently dropped before they reached Cobalt."""
+        from pathlib import Path
+        repo_yaml = Path(__file__).resolve().parent.parent / "providers.yaml"
+        cfg = Config(discord_token="t", providers_file=str(repo_yaml))
+        providers = load_providers(cfg)
+        for url in (
+            "https://www.instagram.com/share/BA_CuY8lOV",
+            "https://www.instagram.com/share/_xFkWvQax",
+            "https://www.instagram.com/tv/CdmYaq3LAYo/",
+            "https://www.instagram.com/reels/DVUVjI6EUDb/",
+            "https://www.instagram.com/p/DbfTo5Vyauo/",
+        ):
+            assert any(p in url for p in providers), url
 
     def test_yaml_file_loaded(self, tmp_path):
         yaml_file = tmp_path / "providers.yaml"

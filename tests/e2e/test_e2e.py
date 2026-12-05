@@ -28,6 +28,9 @@ INSTAGRAM_DELETED = "https://www.instagram.com/reel/DRWyq1k8_-"
 # the exact shape that used to fail before the Cobalt fork added x-ig-app-id
 # to the mobile-API headers.
 INSTAGRAM_AUTH_GATED_PHOTO = "https://www.instagram.com/p/DbfTo5Vyauo/"
+# An IG share link (instagram.com/share/<id>, what the mobile app's Share button
+# produces). These used to be dropped by the providers allowlist before reaching Cobalt.
+INSTAGRAM_SHARE = "https://www.instagram.com/share/_xFkWvQax"
 # Reddit gallery (2 images) and a single i.redd.it image — both need the
 # Cobalt fork's reddit_web cookie + gallery/image extraction.
 REDDIT_GALLERY = "https://www.reddit.com/r/EscapefromTarkov/s/VLja5GqcIt"
@@ -122,6 +125,15 @@ class TestHappyPath:
         assert response.attachments, (
             "Expected an image attachment for auth-gated IG photo post"
         )
+
+    @pytest.mark.timeout(30)
+    async def test_instagram_share_link(self, discord):
+        """An instagram.com/share/<id> link (mobile app Share button). Was silently
+        ignored: the providers allowlist only had /reel and /p."""
+        sent = await discord.send_webhook_message(INSTAGRAM_SHARE)
+        response = await discord.wait_for_bot_response(sent["id"], timeout=25)
+        assert response is not None, "No response for IG share link — providers allowlist?"
+        assert response.attachments, "Expected an attachment for IG share link"
 
     @pytest.mark.timeout(40)
     async def test_reddit_gallery_uploads_all_images(self, discord):

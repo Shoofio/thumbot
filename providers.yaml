@@ -6,6 +6,8 @@ providers:
   - reddit
   - instagram.com/reel
   - instagram.com/p
+  - instagram.com/share   # share links (instagram.com/share/<id>) redirect to /p or /reel
+  - instagram.com/tv
   - facebook.com/watch
   - facebook.com/reel
   - facebook.com/share/v
